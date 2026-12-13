@@ -1,0 +1,8 @@
+[gd_scene load_steps=2 format=3 uid="uid://xsab7ftcldr"]
+
+[ext_resource type="Script" uid="uid://1duxpiic52o" path="res://damage_particle.gd" id="1_3q38l"]
+
+[node name="damage_particle" type="Label"]
+offset_right = 40.0
+offset_bottom = 23.0
+script = ExtResource("1_3q38l")

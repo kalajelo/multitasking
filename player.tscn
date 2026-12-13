@@ -1,0 +1,135 @@
+[gd_scene load_steps=17 format=3 uid="uid://b0mbimfinx1t5"]
+
+[ext_resource type="Script" uid="uid://bee4ksqiy6avn" path="res://player.gd" id="1_4flbx"]
+[ext_resource type="Script" uid="uid://sic5g3epy666" path="res://camera_2d.gd" id="2_onrkg"]
+[ext_resource type="Script" uid="uid://wk48h3r6y608" path="res://laser.gd" id="3_i3pqv"]
+[ext_resource type="AudioStream" uid="uid://dm82yk6xfx4ky" path="res://audio/damage.mp3" id="4_hqtel"]
+[ext_resource type="AudioStream" uid="uid://b3rm5q3244rp4" path="res://audio/ifram.mp3" id="5_sweqy"]
+[ext_resource type="AudioStream" uid="uid://bajkgfvrobp26" path="res://audio/laser.mp3" id="6_2hs0m"]
+[ext_resource type="AudioStream" uid="uid://ds0lryph1viae" path="res://audio/bomb_throw.mp3" id="7_dw050"]
+[ext_resource type="AudioStream" uid="uid://d0l47hmfu63mg" path="res://audio/pop_sund.mp3" id="8_b26j0"]
+[ext_resource type="AudioStream" uid="uid://b0et3rtcwd5tg" path="res://audio/dash.mp3" id="9_n7ghd"]
+[ext_resource type="AudioStream" uid="uid://b70dst4fu0c2p" path="res://audio/teleport sound.mp3" id="10_nvl01"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_onrkg"]
+radius = 8.0
+
+[sub_resource type="QuadMesh" id="QuadMesh_hqtel"]
+
+[sub_resource type="BoxMesh" id="BoxMesh_onrkg"]
+size = Vector3(14, 14, 1)
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_i3pqv"]
+radius = 2.0
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_hqtel"]
+radius = 245.00816
+
+[sub_resource type="SphereMesh" id="SphereMesh_i3pqv"]
+
+[node name="player" type="CharacterBody2D"]
+collision_layer = 2
+collision_mask = 41
+script = ExtResource("1_4flbx")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+rotation = -0.0046026157
+shape = SubResource("CircleShape2D_onrkg")
+
+[node name="Camera2D" type="Camera2D" parent="."]
+zoom = Vector2(2, 2)
+script = ExtResource("2_onrkg")
+
+[node name="laser" type="Node2D" parent="."]
+script = ExtResource("3_i3pqv")
+
+[node name="RayCast2D" type="RayCast2D" parent="laser"]
+target_position = Vector2(1000, 0)
+collision_mask = 29
+
+[node name="MeshInstance2D" type="MeshInstance2D" parent="laser"]
+self_modulate = Color(0.011764706, 0.5372549, 1, 1)
+position = Vector2(10.999999, 0)
+scale = Vector2(17.5, 6.5)
+mesh = SubResource("QuadMesh_hqtel")
+
+[node name="fire_rate_timer" type="Timer" parent="laser"]
+wait_time = 0.3
+one_shot = true
+
+[node name="visual" type="Node2D" parent="."]
+
+[node name="MeshInstance2D" type="MeshInstance2D" parent="visual"]
+modulate = Color(1.1551381e-06, 0.7948896, 0.62113637, 1)
+rotation = -0.0001989825
+mesh = SubResource("BoxMesh_onrkg")
+
+[node name="MeshInstance2D2" type="MeshInstance2D" parent="visual"]
+modulate = Color(0, 1, 0.78431374, 1)
+rotation = 0.7851992
+mesh = SubResource("BoxMesh_onrkg")
+
+[node name="dashtimer" type="Timer" parent="."]
+one_shot = true
+
+[node name="bombtimer" type="Timer" parent="."]
+one_shot = true
+
+[node name="poptimer" type="Timer" parent="."]
+one_shot = true
+
+[node name="teleporttimer" type="Timer" parent="."]
+one_shot = true
+
+[node name="hurtbox" type="Area2D" parent="."]
+collision_layer = 0
+collision_mask = 4
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="hurtbox"]
+shape = SubResource("CircleShape2D_i3pqv")
+
+[node name="i frame timer" type="Timer" parent="."]
+one_shot = true
+
+[node name="pop aoe" type="Area2D" parent="."]
+collision_layer = 0
+collision_mask = 4
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="pop aoe"]
+shape = SubResource("CircleShape2D_hqtel")
+
+[node name="MeshInstance2D" type="MeshInstance2D" parent="pop aoe"]
+modulate = Color(0.99607843, 0, 0, 0.039215688)
+position = Vector2(0, 6.103516e-05)
+scale = Vector2(490.55563, 488.00015)
+mesh = SubResource("SphereMesh_i3pqv")
+
+[node name="damagesound" type="AudioStreamPlayer2D" parent="."]
+stream = ExtResource("4_hqtel")
+volume_db = 14.857
+
+[node name="i frame sound" type="AudioStreamPlayer2D" parent="."]
+stream = ExtResource("5_sweqy")
+volume_db = 10.244
+
+[node name="laser sound" type="AudioStreamPlayer2D" parent="."]
+stream = ExtResource("6_2hs0m")
+
+[node name="bomb_throw" type="AudioStreamPlayer2D" parent="."]
+stream = ExtResource("7_dw050")
+volume_db = 10.244
+
+[node name="pop_sound" type="AudioStreamPlayer2D" parent="."]
+stream = ExtResource("8_b26j0")
+volume_db = 10.0
+
+[node name="dash sound" type="AudioStreamPlayer2D" parent="."]
+stream = ExtResource("9_n7ghd")
+volume_db = 10.0
+
+[node name="teleport_sound" type="AudioStreamPlayer2D" parent="."]
+stream = ExtResource("10_nvl01")
+volume_db = 15.0
+
+[connection signal="body_entered" from="hurtbox" to="." method="_on_hurtbox_body_entered"]
+[connection signal="timeout" from="i frame timer" to="." method="_on_i_frame_timer_timeout"]

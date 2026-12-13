@@ -1,0 +1,63 @@
+[gd_scene load_steps=8 format=3 uid="uid://b3k352gtjqerg"]
+
+[ext_resource type="Script" uid="uid://c68jwcwv7lv7i" path="res://bomb.gd" id="1_573fp"]
+[ext_resource type="AudioStream" uid="uid://dpcdvsb0raq2h" path="res://audio/bomb_explode.mp3" id="2_4fn8o"]
+
+[sub_resource type="ConvexPolygonShape2D" id="ConvexPolygonShape2D_j810f"]
+points = PackedVector2Array(15, 15, 0, -15, -15, 15)
+
+[sub_resource type="PrismMesh" id="PrismMesh_573fp"]
+
+[sub_resource type="SphereMesh" id="SphereMesh_4fn8o"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_4fn8o"]
+radius = 303.0264
+
+[sub_resource type="SphereMesh" id="SphereMesh_573fp"]
+radius = 300.0
+height = 600.0
+
+[node name="bomb" type="RigidBody2D"]
+collision_layer = 16
+script = ExtResource("1_573fp")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("ConvexPolygonShape2D_j810f")
+
+[node name="MeshInstance2D" type="MeshInstance2D" parent="."]
+self_modulate = Color(0, 0.7372549, 0.6509804, 1)
+scale = Vector2(-29.978033, -29.978033)
+mesh = SubResource("PrismMesh_573fp")
+
+[node name="MeshInstance2D" type="MeshInstance2D" parent="MeshInstance2D"]
+self_modulate = Color(1, 0, 0, 0.05882353)
+position = Vector2(0, 2.861023e-06)
+scale = Vector2(20.169065, 20.169065)
+mesh = SubResource("SphereMesh_4fn8o")
+
+[node name="Timer" type="Timer" parent="."]
+wait_time = 5.0
+one_shot = true
+autostart = true
+
+[node name="aoe" type="Area2D" parent="."]
+collision_mask = 6
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="aoe"]
+visible = false
+shape = SubResource("CircleShape2D_4fn8o")
+
+[node name="explosion" type="MeshInstance2D" parent="."]
+visible = false
+self_modulate = Color(1, 0.34509805, 0, 1)
+top_level = true
+mesh = SubResource("SphereMesh_573fp")
+
+[node name="epxlode_soudn" type="AudioStreamPlayer2D" parent="."]
+top_level = true
+stream = ExtResource("2_4fn8o")
+volume_db = 11.765
+max_distance = 200000.0
+attenuation = 0.0001
+
+[connection signal="timeout" from="Timer" to="." method="_on_timer_timeout"]

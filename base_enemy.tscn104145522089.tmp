@@ -1,0 +1,57 @@
+[gd_scene load_steps=5 format=3 uid="uid://by4r6mmhagy6v"]
+
+[ext_resource type="Script" uid="uid://c2o48je7871tj" path="res://base_enemy.gd" id="1_vaaym"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_8fkgw"]
+radius = 15.0
+
+[sub_resource type="SphereMesh" id="SphereMesh_vaaym"]
+radius = 15.0
+height = 30.0
+
+[sub_resource type="PrismMesh" id="PrismMesh_vaaym"]
+
+[node name="RigidBody2D" type="RigidBody2D" groups=["enemies"]]
+collision_layer = 4
+collision_mask = 5
+gravity_scale = 0.7
+script = ExtResource("1_vaaym")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("CircleShape2D_8fkgw")
+
+[node name="MeshInstance2D" type="MeshInstance2D" parent="."]
+self_modulate = Color(1, 0, 0.39215687, 1)
+mesh = SubResource("SphereMesh_vaaym")
+
+[node name="jumpcast" type="RayCast2D" parent="."]
+top_level = true
+target_position = Vector2(0, 20)
+
+[node name="tringle" type="MeshInstance2D" parent="."]
+self_modulate = Color(0.84803915, 0, 0.2202659, 1)
+position = Vector2(7.3583474, 1.1501152e-07)
+rotation = 1.5707964
+scale = Vector2(2.5915604, 15.216695)
+mesh = SubResource("PrismMesh_vaaym")
+
+[node name="tringle2" type="MeshInstance2D" parent="."]
+self_modulate = Color(0.84803915, 0, 0.2202659, 1)
+position = Vector2(2.4248838e-08, 7.7226257)
+rotation = 3.1415927
+scale = Vector2(2.5915604, 14.661946)
+mesh = SubResource("PrismMesh_vaaym")
+
+[node name="tringle3" type="MeshInstance2D" parent="."]
+self_modulate = Color(0.84803915, 0, 0.2202659, 1)
+position = Vector2(-7.1733584, -2.0672797e-09)
+rotation = 4.712389
+scale = Vector2(2.5915604, 15.563412)
+mesh = SubResource("PrismMesh_vaaym")
+
+[node name="tringle4" type="MeshInstance2D" parent="."]
+self_modulate = Color(0.84803915, 0, 0.2202659, 1)
+position = Vector2(3.63731e-08, -7.20803)
+rotation = 6.2831855
+scale = Vector2(2.5915604, 15.632754)
+mesh = SubResource("PrismMesh_vaaym")
